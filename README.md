@@ -53,7 +53,7 @@
 
 If you enjoy my work and want to support me:
 
-[![PayPal](https://img.shields.io/badge/Donate-PayPal-0070BA.svg?style=for-the-badge&logo=paypal)](https://paypal.me/momorwe)
+[![PayPal](https://img.shields.io/badge/Donate-PayPal-0070BA.svg?style=for-the-badge&logo=paypal)](https://paypal.me/)
 
 ---
 
