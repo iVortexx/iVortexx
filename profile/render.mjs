@@ -25,10 +25,10 @@ async function fontFace(text) {
 }
 
 const THEMES = {
-  light: { card:"#FBF3EC", border:"#EAD3CC", text:"#1E0B0C", sub:"#7A5E5A",
-    squares:["#F1E2DD","#F7C6BF","#F08A80","#E1141A","#9A0B10"] },
-  dark: { card:"#140A0B", border:"#2E1A1C", text:"#FBF3EC", sub:"#A98F8B",
-    squares:["#24100F","#5A0D12","#9A1218","#E1141A","#FF5A5E"] },
+  light: { card:"#F7F7F8", border:"#E4E4E7", text:"#121214", sub:"#6B6B74",
+    squares:["#E6F7FC","#BDEFFB","#5FD8F5","#00B4DB","#0088AA"] },
+  dark: { card:"#0A0A0E", border:"#26262A", text:"#F2F2F2", sub:"#B4B4B4",
+    squares:["#16161C","#0B3D4D","#00708F","#00A8CC","#00D4FF"] },
 };
 const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const DUR = 12;
@@ -81,7 +81,7 @@ async function header(themeName) {
   const theme = THEMES[themeName];
   let body = "";
   const name = config.shortName.toUpperCase();
-  const s = 17, g = 4, ny = 78;
+  const s = 20, g = 4, ny = 64;
   const cols = name.length*6-1;
   const nameW = cols*(s+g)-g;
   const nx = (1280-nameW)/2;
@@ -89,7 +89,7 @@ async function header(themeName) {
   for (let r=0;r<7;r++) for (let c=0;c<cols;c++) {
     const letter = name[Math.floor(c/6)], lc = c%6;
     const on = lc<5 && (GLYPHS[letter]||GLYPHS[" "])[r][lc]==="1";
-    const fill = on ? theme.squares[3] : theme.squares[Math.floor(rnd()*3)];
+    const fill = on ? theme.squares[3] : theme.squares[0];
     body += sq(nx+c*(s+g), ny+r*(s+g), s, fill, on ? 0.3+c*0.045 : rnd()*0.4, "pop", 4);
   }
   body += `<defs><linearGradient id="sweep" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
@@ -108,11 +108,19 @@ async function about(themeName) {
   let body = `<text x="52" y="62" font-size="25" font-weight="700">$ git log --graph --oneline</text>`;
   const x = 84, y0 = 118, dy = 56;
   body += `<line class="drawline" x1="${x}" y1="${y0-8}" x2="${x}" y2="${y0+dy*3+8}" stroke="${theme.squares[3]}" stroke-width="4" stroke-linecap="round"/>`;
+  let delay = 0.35;
   config.about.forEach((a,i)=>{
-    const y = y0+i*dy, d = 0.3+i*0.55;
+    const y = y0+i*dy;
     const hash = createHash("sha1").update(a.message).digest("hex").slice(0,7);
-    body += `<circle class="rt-pop" style="--d:${d}s" cx="${x}" cy="${y}" r="11" fill="${theme.card}" stroke="${theme.squares[3]}" stroke-width="5"/>`;
-    body += `<g class="rt-fade" style="--d:${d+0.15}s"><text x="${x+42}" y="${y+8}" font-size="24"><tspan class="accent" font-weight="700">${hash}</tspan>${i===0?` <tspan class="sub">(HEAD -&gt; main)</tspan>`:""} <tspan>${esc(a.message)}</tspan> <tspan class="sub">· ${esc(a.date)}</tspan></text></g>`;
+    const lineText = `${hash}${i===0?" (HEAD -> main)":""} ${a.message} · ${a.date}`;
+    const chars = lineText.length;
+    const typeDur = Math.max(0.7, chars*0.028);
+    const w = chars*14.6+20;
+    body += `<defs><clipPath id="type${i}"><rect x="${x+40}" y="${y-26}" width="${w}" height="42"><animate attributeName="width" begin="0s" dur="${(delay+typeDur).toFixed(2)}s" fill="freeze" calcMode="discrete" values="0;${Array.from({length:chars+1},(_,k)=>Math.round(w*k/chars)).join(";")}" keyTimes="0;${Array.from({length:chars+1},(_,k)=>((delay+typeDur*k/chars)/(delay+typeDur)).toFixed(4)).join(";")}"/></rect></clipPath></defs>`;
+    body += `<circle class="rt-pop" style="--d:${delay.toFixed(2)}s" cx="${x}" cy="${y}" r="11" fill="${theme.card}" stroke="${theme.squares[3]}" stroke-width="5"/>`;
+    body += `<g clip-path="url(#type${i})"><text x="${x+42}" y="${y+8}" font-size="24"><tspan class="accent" font-weight="700">${hash}</tspan>${i===0?` <tspan class="sub">(HEAD -&gt; main)</tspan>`:""} <tspan>${esc(a.message)}</tspan> <tspan class="sub">· ${esc(a.date)}</tspan></text></g>`;
+    body += `<rect x="${x+42}" y="${y-17}" width="13" height="26" fill="${theme.squares[3]}" opacity="0"><animate attributeName="x" from="${x+42}" to="${x+42+w}" begin="${delay.toFixed(2)}s" dur="${typeDur.toFixed(2)}s" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.92;1" begin="${delay.toFixed(2)}s" dur="${typeDur.toFixed(2)}s" fill="freeze"/></rect>`;
+    delay += typeDur + 0.35;
   });
   const len = dy*3+16;
   const extra = `.drawline{stroke-dasharray:${len};stroke-dashoffset:0;animation:draw 2.6s ease-out .2s both}
@@ -120,7 +128,12 @@ async function about(themeName) {
   .rt-pop{opacity:1;transform-box:fill-box;transform-origin:center;animation:rtpop .5s ease-out both;animation-delay:var(--d,0s)}
   @keyframes rtpop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.3)}100%{opacity:1;transform:scale(1)}}
   .rt-fade{opacity:1;animation:rtfade .6s ease-out both;animation-delay:var(--d,0s)}
-  @keyframes rtfade{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}`;
+  @keyframes rtfade{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+  .typeclip{transform-box:fill-box;transform-origin:left center;animation:type var(--td,1s) steps(40) both;animation-delay:var(--d,0s)}
+  @keyframes type{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .cursor{opacity:0;animation:cursor var(--td,1s) steps(40) both, blink .5s step-end infinite;animation-delay:var(--d,0s),var(--d,0s)}
+  @keyframes cursor{0%{opacity:1;transform:translateX(0)}92%{opacity:1}100%{opacity:0;transform:translateX(var(--tw,600px))}}
+  @keyframes blink{0%,100%{fill-opacity:1}50%{fill-opacity:.15}}`;
   return svg(1280,340,themeName,body,"git log graph oneline HEAD main"+config.about.map(a=>a.message+a.date).join(""),extra);
 }
 
@@ -129,7 +142,17 @@ const ICON_KEYS = {"Python":"siPython","JavaScript":"siJavascript","TypeScript":
  "Next.js":"siNextdotjs","Tailwind CSS":"siTailwindcss","Node.js":"siNodedotjs","Electron":"siElectron",
  "Discord.js":"siDiscord","MongoDB":"siMongodb","Firebase":"siFirebase","Supabase":"siSupabase","Git":"siGit",
  "Vercel":"siVercel","pandas":"siPandas","scikit-learn":"siScikitlearn","GitHub":"siGithub","LinkedIn":"siLinkedin"};
+const avatarB64 = (await readFile(config.photo)).toString("base64");
+const linkedinB64 = (await readFile("profile/linkedin.png")).toString("base64");
+const mostaqlB64 = (await readFile("profile/mostaql.png")).toString("base64");
 function iconPath(name, x, y, size, themeName) {
+  if (name === "Avatar")
+    return `<defs><clipPath id="avclip"><rect x="${x}" y="${y}" width="${size}" height="${size}" rx="12"/></clipPath></defs><image href="data:image/jpeg;base64,${avatarB64}" x="${x}" y="${y}" width="${size}" height="${size}" clip-path="url(#avclip)" preserveAspectRatio="xMidYMid slice"/>`;
+  if (name === "LinkedIn" || name === "Mostaql") {
+    const b64 = name === "LinkedIn" ? linkedinB64 : mostaqlB64;
+    const cid = name.toLowerCase() + "clip";
+    return `<defs><clipPath id="${cid}"><rect x="${x}" y="${y}" width="${size}" height="${size}" rx="12"/></clipPath></defs><image href="data:image/png;base64,${b64}" x="${x}" y="${y}" width="${size}" height="${size}" clip-path="url(#${cid})" preserveAspectRatio="xMidYMid slice"/>`;
+  }
   const icon = simpleIcons[ICON_KEYS[name]];
   if (!icon) return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="10" fill="none" stroke="${THEMES[themeName].squares[3]}" stroke-width="3"/><text x="${x+size/2}" y="${y+size/2+9}" font-size="26" font-weight="700" text-anchor="middle">${esc(name[0])}</text>`;
   let fill = "#"+icon.hex;
@@ -143,7 +166,7 @@ async function stack(themeName) {
   let body = `<text x="52" y="62" font-size="25" font-weight="700">Stack</text>`;
   config.stack.slice(0,16).forEach((name,i)=>{
     const col=i%8,row=Math.floor(i/8),x=52+col*148,y=92+row*132;
-    body += `<g class="flip" style="--d:${(0.2+i*0.16).toFixed(2)}s">
+    body += `<g>
       <rect x="${x}" y="${y}" width="132" height="116" rx="18" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="2"/>
       ${iconPath(name,x+42,y+16,48,themeName)}
       <text x="${x+66}" y="${y+96}" font-size="16.5" text-anchor="middle">${esc(name)}</text></g>`;

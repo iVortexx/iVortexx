@@ -1,1 +1,111 @@
-{"about":[{"date":"today","message":"building Quizify: AI quizzes from PDFs"},{"date":"this week","message":"learning AI, machine learning and data science"},{"date":"last month","message":"shipped Arabia API: data for the Arab world"},{"date":"2023","message":"started coding, joined GitHub as iVortexx"}],"links":[{"icon":"Vercel","label":"Portfolio","url":"https://mohamedhanyportfolio.vercel.app"},{"icon":"GitHub","label":"GitHub","url":"https://github.com/iVortexx"},{"icon":"LinkedIn","label":"LinkedIn","url":"https://linkedin.com/in/mohamed-hany17"},{"icon":"Mostaql","label":"Mostaql","url":"https://mostaql.com/u/momorwe/"}],"location":"Egypt","name":"Mohamed Hany","photo":"profile/avatar.jpg","projects":[{"description":"AI platform that turns PDFs into interactive quizzes with real-time grading and analytics.","language":"TypeScript","link":"https://github.com/iVortexx/quiz-app","name":"Quizify","tags":["Next.js","Firebase","AI"]},{"description":"Privacy-first anonymous social platform for cybersecurity researchers and engineers.","language":"TypeScript","link":"https://github.com/iVortexx/echonym","name":"Echonym","tags":["Next.js","Firebase","Tailwind CSS"]},{"description":"Modern, fast, free REST API with extensive data on countries and cities in the Arab world.","language":"TypeScript","link":"https://github.com/iVortexx/arabia-api","name":"Arabia API","tags":["REST API","Open Data"]},{"description":"Machine learning notebook for cancer prediction, from data exploration to model evaluation.","language":"Jupyter Notebook","link":"https://github.com/iVortexx/cancer-prediction-ml","name":"Cancer Prediction ML","tags":["Python","scikit-learn","ML"]}],"role":"Software Engineer | Full-Stack Web, Real-time Apps & AI Integrations","shortName":"MOHAMED","stack":["Python","JavaScript","TypeScript","React","Next.js","Tailwind CSS","Node.js","Electron","Discord.js","MongoDB","Firebase","Supabase","Git","Vercel","pandas","scikit-learn"],"username":"iVortexx"}
+{
+  "about": [
+    {
+      "message": "lead backend developer at MishCoders",
+      "date": "current"
+    },
+    {
+      "message": "computer and data science student, Alexandria University",
+      "date": "current"
+    },
+    {
+      "message": "freelance developer on Upwork and Mostaql",
+      "date": "current"
+    },
+    {
+      "message": "joined GitHub as iVortexx",
+      "date": "2023"
+    }
+  ],
+  "links": [
+    {
+      "icon": "Avatar",
+      "label": "Portfolio",
+      "url": "https://mohamedhanyportfolio.vercel.app"
+    },
+    {
+      "icon": "GitHub",
+      "label": "GitHub",
+      "url": "https://github.com/iVortexx"
+    },
+    {
+      "icon": "LinkedIn",
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/mohamed-hany17"
+    },
+    {
+      "icon": "Mostaql",
+      "label": "Mostaql",
+      "url": "https://mostaql.com/u/momorwe/"
+    }
+  ],
+  "location": "Egypt",
+  "name": "Mohamed Hany",
+  "photo": "profile/avatar.jpg",
+  "projects": [
+    {
+      "description": "AI platform that turns PDFs into interactive quizzes with real-time grading and analytics.",
+      "language": "TypeScript",
+      "link": "https://github.com/iVortexx/quiz-app",
+      "name": "Quizify",
+      "tags": [
+        "Next.js",
+        "Firebase",
+        "AI"
+      ]
+    },
+    {
+      "description": "Privacy-first anonymous social platform for cybersecurity researchers and engineers.",
+      "language": "TypeScript",
+      "link": "https://github.com/iVortexx/echonym",
+      "name": "Echonym",
+      "tags": [
+        "Next.js",
+        "Firebase",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "description": "Modern, fast, free REST API with extensive data on countries and cities in the Arab world.",
+      "language": "TypeScript",
+      "link": "https://github.com/iVortexx/arabia-api",
+      "name": "Arabia API",
+      "tags": [
+        "REST API",
+        "Open Data"
+      ]
+    },
+    {
+      "description": "Machine learning notebook for cancer prediction, from data exploration to model evaluation.",
+      "language": "Jupyter Notebook",
+      "link": "https://github.com/iVortexx/cancer-prediction-ml",
+      "name": "Cancer Prediction ML",
+      "tags": [
+        "Python",
+        "scikit-learn",
+        "ML"
+      ]
+    }
+  ],
+  "role": "Software Engineer | Full-Stack Web, Real-time Apps & AI Integrations",
+  "shortName": "MOHAMED",
+  "stack": [
+    "Python",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Tailwind CSS",
+    "Node.js",
+    "Electron",
+    "Discord.js",
+    "MongoDB",
+    "Firebase",
+    "Supabase",
+    "Git",
+    "Vercel",
+    "pandas",
+    "scikit-learn"
+  ],
+  "username": "iVortexx"
+}
