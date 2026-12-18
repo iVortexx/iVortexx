@@ -1,80 +1,19 @@
-<h1 align="center">Hi 👋, I'm Mohamed Hany (iVortexx)</h1>
-<h3 align="center">Software Engineer | Full-Stack Web, Real-time Apps & AI Integrations</h3>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img alt="Mohamed Hany — Software Engineer | Full-Stack Web, Real-time Apps &amp; AI Integrations" src="profile/cards/header-dark.svg" width="100%"></picture>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/iVortexx/iVortexx/main/banner.gif" alt="Banner" />
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg"><img alt="About, as a git log" src="profile/cards/about-dark.svg" width="100%"></picture>
 
-<p align="center">
-  <a href="https://mohamedhanyportfolio.vercel.app">Portfolio</a> •
-  <a href="https://linkedin.com/in/mohamed-hany17">LinkedIn</a> •
-  <a href="https://mostaql.com/u/momorwe/">Mostaql</a> •
-  <a href="mailto:momorwe@gmail.com">Email</a>
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img alt="Tech stack" src="profile/cards/stack-dark.svg" width="100%"></picture>
 
----
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub stats" src="profile/cards/stats-dark.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Top languages" src="profile/cards/languages-dark.svg" width="49%"></picture>
 
-### 👨‍💻 About Me
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="Contribution graph and streaks" src="profile/cards/streak-dark.svg" width="100%"></picture>
 
-- 🎓 Computer and Data Science student at **Alexandria University**
-- 🔭 Lead Backend Developer at **MishCoders**
-- 💼 Freelance developer on **Upwork** and **Mostaql**
-- 🌐 I build web apps end to end, from the interface to the database, and ship them to production
-- 🗣️ I build bilingual **Arabic/English** products
-- 🧠 Passionate about **AI, Machine Learning, and Data Science**
-- 📫 Open to freelance projects and new opportunities
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-heading-light.svg"><img alt="Projects" src="profile/cards/projects-heading-dark.svg" width="100%"></picture>
 
----
+<a href="https://github.com/iVortexx/quiz-app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img alt="Quizify" src="profile/cards/project-1-dark.svg" width="49%"></picture></a> <a href="https://github.com/iVortexx/echonym"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg"><img alt="Echonym" src="profile/cards/project-2-dark.svg" width="49%"></picture></a>
 
-### 🚀 Featured Projects
+<a href="https://github.com/iVortexx/arabia-api"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img alt="Arabia API" src="profile/cards/project-3-dark.svg" width="49%"></picture></a> <a href="https://github.com/iVortexx/cancer-prediction-ml"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg"><img alt="Cancer Prediction ML" src="profile/cards/project-4-dark.svg" width="49%"></picture></a>
 
-| Project | What it does | Stack |
-|---|---|---|
-| **Quizify** | AI platform that turns PDFs into interactive quizzes with real-time grading and analytics | Next.js, Tailwind CSS, Firebase, AI |
-| **Echonym** | Privacy-first anonymous social platform for cybersecurity researchers and engineers | Next.js, Firebase, Tailwind CSS |
-| **Movista** | Movie discovery platform with an AI recommendation assistant | Next.js, Tailwind CSS, AI |
+<a href="https://mohamedhanyportfolio.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg"><img alt="Portfolio" src="profile/cards/link-1-dark.svg" width="23%"></picture></a> <a href="https://github.com/iVortexx"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg"><img alt="GitHub" src="profile/cards/link-2-dark.svg" width="23%"></picture></a> <a href="https://linkedin.com/in/mohamed-hany17"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg"><img alt="LinkedIn" src="profile/cards/link-3-dark.svg" width="23%"></picture></a> <a href="https://mostaql.com/u/momorwe/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg"><img alt="Mostaql" src="profile/cards/link-4-dark.svg" width="23%"></picture></a>
 
-More work in my [portfolio](https://mohamedhanyportfolio.vercel.app/projects).
-
----
-
-### 🧰 Languages & Tools
-
-![Python](https://img.shields.io/badge/python-3670A0?style=flat&logo=python&logoColor=ffdd54)
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=flat&logo=javascript&logoColor=%23F7DF1E)
-![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=flat&logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/react-%2320232a.svg?style=flat&logo=react&logoColor=%2361DAFB)
-![Next.js](https://img.shields.io/badge/NextJs-000000?style=flat&logo=next.js&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=flat&logo=tailwind-css&logoColor=white)
-![Node.js](https://img.shields.io/badge/node.js-6DA55F?style=flat&logo=node.js&logoColor=white)
-![Electron](https://img.shields.io/badge/electron-191970?style=flat&logo=electron&logoColor=white)
-![Discord.js](https://img.shields.io/badge/discord.js-7289DA?style=flat&logo=discord&logoColor=white)
-![MongoDB](https://img.shields.io/badge/-MongoDB-4DB33D?style=flat&logo=mongodb&logoColor=FFFFFF)
-![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=flat&logo=firebase)
-![Supabase](https://img.shields.io/badge/supabase-3ECF8E?style=flat&logo=supabase&logoColor=white)
-![Git](https://img.shields.io/badge/git-%23F05033.svg?style=flat&logo=git&logoColor=white)
-![Vercel](https://img.shields.io/badge/vercel-000000?style=flat&logo=vercel&logoColor=white)
-
-**Also:** REST APIs, WebSockets, SQL, pandas, NumPy, scikit-learn, Gemini API
-
----
-
-### 📊 GitHub Stats
-
-<p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=iVortexx&theme=dark" alt="iVortexx GitHub stats" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-streak-stats-eight.vercel.app?user=iVortexx&theme=dark" alt="iVortexx GitHub streak" />
-</p>
-
----
-
-### 🔗 Connect With Me
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=flat&logo=vercel&logoColor=white)](https://mohamedhanyportfolio.vercel.app)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/mohamed-hany17)
-[![Email](https://img.shields.io/badge/Email-D14836?style=flat&logo=gmail&logoColor=white)](mailto:momorwe@gmail.com)
-
-💬 **Discord:** `67i_`
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg"><img alt="git push origin main — Everything up-to-date" src="profile/cards/footer-dark.svg" width="100%"></picture>
