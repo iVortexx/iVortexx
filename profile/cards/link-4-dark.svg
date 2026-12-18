@@ -13,6 +13,6 @@
   @media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important;transform:none!important}}
   </style>
 <rect x="1" y="1" width="298" height="108" rx="22" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
-<g class="flip" style="--d:0.80s"><rect x="34" y="33" width="44" height="44" rx="10" fill="none" stroke="#E1141A" stroke-width="3"/><text x="56" y="64" font-size="26" font-weight="700" text-anchor="middle">M</text>
+<g><rect x="34" y="33" width="44" height="44" rx="10" fill="none" stroke="#E1141A" stroke-width="3"/><text x="56" y="64" font-size="26" font-weight="700" text-anchor="middle">M</text>
     <text x="96" y="66" font-size="23" font-weight="700">Mostaql</text></g>
 </svg>

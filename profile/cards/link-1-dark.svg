@@ -13,6 +13,6 @@
   @media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important;transform:none!important}}
   </style>
 <rect x="1" y="1" width="298" height="108" rx="22" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
-<g class="flip" style="--d:0.20s"><path transform="translate(34 33) scale(1.8333333333333333)" d="m12 1.608 12 20.784H0Z" fill="#FBF3EC"/>
+<g><path transform="translate(34 33) scale(1.8333333333333333)" d="m12 1.608 12 20.784H0Z" fill="#FBF3EC"/>
     <text x="96" y="66" font-size="23" font-weight="700">Portfolio</text></g>
 </svg>

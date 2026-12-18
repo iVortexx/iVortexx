@@ -79,38 +79,25 @@ const GLYPHS = {
 let seed = 42; const rnd = () => (seed = (seed*1103515245+12345)%2147483648) / 2147483648;
 async function header(themeName) {
   const theme = THEMES[themeName];
-  const { data: px } = await sharp(config.photo).resize(40,40,{fit:"cover"}).grayscale().raw().toBuffer({resolveWithObject:true});
-  const shades7 = themeName === "dark"
-    ? ["#24100F","#3D0A0E","#5A0D12","#7E1016","#9A1218","#E1141A","#FF5A5E"]
-    : ["#9A0B10","#C00E14","#E1141A","#EE4B42","#F08A80","#F7C6BF","#F1E2DD"];
   let body = "";
-  const cell = 8.4, gap = 1.6, ox = 44, oy = 40;
-  for (let y=0;y<40;y++) for (let x=0;x<40;x++) {
-    const lum = px[y*40+x]/255;
-    let idx = Math.min(6, Math.floor(lum*7));
-    if (themeName === "dark") idx = 6-idx;
-    const isBg = themeName === "dark" ? lum > 0.93 : lum > 0.93;
-    const fill = isBg ? theme.squares[0] : shades7[idx];
-    body += sq(ox+x*(cell+gap), oy+y*(cell+gap), cell, fill, (x+y)*0.012, "pop", 2);
-  }
-  // pixel name
   const name = config.shortName.toUpperCase();
-  const s = 13, g = 3, nx = 520, ny = 92;
-  seed = 42;
+  const s = 17, g = 4, ny = 78;
   const cols = name.length*6-1;
+  const nameW = cols*(s+g)-g;
+  const nx = (1280-nameW)/2;
+  seed = 42;
   for (let r=0;r<7;r++) for (let c=0;c<cols;c++) {
     const letter = name[Math.floor(c/6)], lc = c%6;
     const on = lc<5 && (GLYPHS[letter]||GLYPHS[" "])[r][lc]==="1";
     const fill = on ? theme.squares[3] : theme.squares[Math.floor(rnd()*3)];
     body += sq(nx+c*(s+g), ny+r*(s+g), s, fill, on ? 0.3+c*0.045 : rnd()*0.4, "pop", 4);
   }
-  const nameW = cols*(s+g);
   body += `<defs><linearGradient id="sweep" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
   <rect class="sweep" opacity="0" x="${nx-160}" y="${ny-14}" width="150" height="${7*(s+g)+24}" fill="url(#sweep)"/>`;
   const roleLines = config.role.split("|").map((t)=>t.trim());
-  body += `<text class="fade" style="--d:1.2s" x="${nx}" y="282" font-size="27" font-weight="700">${esc(roleLines[0])}</text>`;
-  if (roleLines[1]) body += `<text class="fade sub" style="--d:1.4s" x="${nx}" y="322" font-size="23">${esc(roleLines[1])}</text>`;
-  body += `<text class="fade sub" style="--d:1.6s" x="${nx}" y="366" font-size="22">@${esc(config.username)} · ${esc(config.location)}</text>`;
+  body += `<text class="fade" style="--d:1.2s" x="640" y="292" font-size="30" font-weight="700" text-anchor="middle">${esc(roleLines[0])}</text>`;
+  if (roleLines[1]) body += `<text class="fade sub" style="--d:1.4s" x="640" y="338" font-size="24" text-anchor="middle">${esc(roleLines[1])}</text>`;
+  body += `<text class="fade sub" style="--d:1.6s" x="640" y="384" font-size="22" text-anchor="middle">@${esc(config.username)} · ${esc(config.location)}</text>`;
   const extra = `.sweep{animation:sweep ${DUR}s ease-in-out infinite}@keyframes sweep{0%,18%{transform:translateX(0);opacity:0}24%{opacity:1}42%,100%{transform:translateX(${nameW+220}px);opacity:0}}`;
   return svg(1280,420,themeName,body,config.role+config.username+config.location,extra);
 }
@@ -124,11 +111,16 @@ async function about(themeName) {
   config.about.forEach((a,i)=>{
     const y = y0+i*dy, d = 0.3+i*0.55;
     const hash = createHash("sha1").update(a.message).digest("hex").slice(0,7);
-    body += `<circle class="pop" style="--d:${d}s" cx="${x}" cy="${y}" r="11" fill="${theme.card}" stroke="${theme.squares[3]}" stroke-width="5"/>`;
-    body += `<g class="fade" style="--d:${d+0.15}s"><text x="${x+42}" y="${y+8}" font-size="24"><tspan class="accent" font-weight="700">${hash}</tspan>${i===0?` <tspan class="sub">(HEAD -&gt; main)</tspan>`:""} <tspan>${esc(a.message)}</tspan> <tspan class="sub">· ${esc(a.date)}</tspan></text></g>`;
+    body += `<circle class="rt-pop" style="--d:${d}s" cx="${x}" cy="${y}" r="11" fill="${theme.card}" stroke="${theme.squares[3]}" stroke-width="5"/>`;
+    body += `<g class="rt-fade" style="--d:${d+0.15}s"><text x="${x+42}" y="${y+8}" font-size="24"><tspan class="accent" font-weight="700">${hash}</tspan>${i===0?` <tspan class="sub">(HEAD -&gt; main)</tspan>`:""} <tspan>${esc(a.message)}</tspan> <tspan class="sub">· ${esc(a.date)}</tspan></text></g>`;
   });
   const len = dy*3+16;
-  const extra = `.drawline{stroke-dasharray:${len};stroke-dashoffset:0;animation:draw ${DUR}s ease-in-out infinite}@keyframes draw{0%{stroke-dashoffset:${len}}22%,90%{stroke-dashoffset:0}97%,100%{stroke-dashoffset:${len}}}`;
+  const extra = `.drawline{stroke-dasharray:${len};stroke-dashoffset:0;animation:draw 2.6s ease-out .2s both}
+  @keyframes draw{from{stroke-dashoffset:${len}}to{stroke-dashoffset:0}}
+  .rt-pop{opacity:1;transform-box:fill-box;transform-origin:center;animation:rtpop .5s ease-out both;animation-delay:var(--d,0s)}
+  @keyframes rtpop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.3)}100%{opacity:1;transform:scale(1)}}
+  .rt-fade{opacity:1;animation:rtfade .6s ease-out both;animation-delay:var(--d,0s)}
+  @keyframes rtfade{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}`;
   return svg(1280,340,themeName,body,"git log graph oneline HEAD main"+config.about.map(a=>a.message+a.date).join(""),extra);
 }
 
@@ -264,7 +256,7 @@ async function project(themeName,p,i) {
 // ---------- Links ----------
 async function linkCard(themeName,l,i) {
   const theme=THEMES[themeName];
-  const body=`<g class="flip" style="--d:${(0.2+i*0.2).toFixed(2)}s">${iconPath(l.icon,34,33,44,themeName)}
+  const body=`<g>${iconPath(l.icon,34,33,44,themeName)}
     <text x="96" y="66" font-size="23" font-weight="700">${esc(l.label)}</text></g>`;
   return svg(300,110,themeName,body,l.label);
 }
